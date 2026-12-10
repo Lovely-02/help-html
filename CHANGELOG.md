@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.6](https://github.com/Lovely-02/help-html/compare/help-html-v0.0.5...help-html-v0.0.6) (2026-12-10)
+
+
+### ♻️ 重构
+
+* 重新设计帮助界面，采用极简卡片风格，并支持条目图标。 ([0a3edd0](https://github.com/Lovely-02/help-html/commit/0a3edd0f65edd021f75b6d533ad04b1f3bafa4bd))
+
 ## [0.0.5](https://github.com/Lovely-02/help-html/compare/help-html-v0.0.4...help-html-v0.0.5) (2026-11-15)
 
 
