@@ -5,6 +5,7 @@ export type TextTransform = "none" | "uppercase" | "lowercase" | "capitalize"
 export interface HelpItem {
   name: string
   desc?: string
+  icon?: string
 }
 
 export interface HelpGroup {

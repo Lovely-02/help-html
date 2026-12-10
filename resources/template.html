@@ -1,5 +1,13 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="{{theme}}">
+<html
+	lang="zh-CN"
+	data-theme="{{theme}}"
+	data-bg="{{has-bg}}"
+	data-panel="{{has-panel}}"
+	data-head-bg="{{has-head-bg}}"
+	data-title-align="{{title-align}}"
+	data-cols="{{columns}}"
+>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,8 +23,9 @@
 					<p class="help-kicker">{{menu}}</p>
 					<h1 class="help-title">{{title}}</h1>
 				</div>
+				<div class="help-stats">{{stats}}</div>
 			</header>
-			{{groups}}
+			<div class="help-body">{{groups}}</div>
 			<footer class="help-footer">{{footer}}</footer>
 		</main>
 	</body>

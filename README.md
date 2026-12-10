@@ -68,7 +68,7 @@ import { writeFile } from 'node:fs/promises'
 import help from 'help-html'
 
 const html = help({
-	title: '星尘助手',
+	title: 'help-html',
 	theme: {
 		menu: 'HELP MENU',
 		mode: 'dark',
@@ -85,8 +85,8 @@ const html = help({
 			name: '常用功能',
 			desc: '日常使用',
 			list: [
-				{ name: '/help', desc: '打开帮助' },
-				{ name: '/status', desc: '查看状态' }
+				{ name: '/help', desc: '打开帮助', icon: 'https://example.com/help.png' },
+				{ name: '/status', desc: '查看状态', icon: './assets/status.png' }
 			]
 		}
 	]
@@ -128,7 +128,7 @@ const html = help({
 
 | 参数      | 类型          | 默认值          | 说明                   |
 | --------- | ------------- | --------------- | ---------------------- |
-| `title`   | `string`      | `HELP`          | 页面大标题             |
+| `title`   | `string`      | `help-html`     | 页面大标题             |
 | `theme`   | `object`      | `{}`            | 主题配置，可省略       |
 | `list`    | `HelpGroup[]` | `[]`            | 帮助分组               |
 | `columns` | `number`      | `2`             | 每行列数，支持 `1-6`   |
@@ -146,64 +146,65 @@ type HelpGroup = {
 type HelpItem = {
 	name: string
 	desc?: string
+	icon?: string
 }
 ```
 
 ### `theme` 基础配置
 
-| 参数          | 默认值                                     | 说明                                       |
-| ------------- | ------------------------------------------ | ------------------------------------------ |
-| `bgImage`     | `''`                                       | 背景图路径、URL、`file://` 地址或 Data URL |
-| `font`        | `''`                                       | 全局字体文件，如 `./assets/main.ttf`       |
-| `menu`        | `''`                                       | `COMMAND MENU` 文案；为空时不显示          |
-| `mode`        | `auto`                                     | `auto`、`light` 或 `dark`                  |
-| `bgColor`     | `#eee9e3`                                  | 页面底色                                   |
-| `panelBorder` | `rgba(69, 55, 44, 0.08)`                | 面板边框颜色                               |
-| `accent`      | `#edaa7d`                                  | 强调色、装饰线和标记点颜色                 |
-| `muted`       | `#72747a`                                  | 辅助文字颜色                               |
-| `color`       | `#30343b`                                  | 主文字颜色，默认深灰                       |
-| `size`        | `16px`                                     | 基础字号，也支持数字，如 `18`              |
-| `footer`      | `''`                                       | 页脚文字；为空时不显示                     |
-| `shadow`      | `none`                                     | 主文字阴影                                 |
-| `desc`        | `#72747a`                                  | 描述文字颜色                               |
-| `panel`       | `rgba(249, 247, 243, 0.98)`                | 面板底色                                   |
-| `blur`        | `3`                                        | 面板毛玻璃模糊值，最终按 px 处理           |
-| `panelShadow` | `0 20px 60px -24px rgba(48, 39, 32, 0.24)` | 面板阴影                                   |
+| 参数          | 默认值        | 说明                                                   |
+| ------------- | ------------- | ------------------------------------------------------ |
+| `bgImage`     | `''`          | 背景图路径、URL、`file://` 地址或 Data URL             |
+| `font`        | `''`          | 全局字体文件，如 `./assets/main.ttf`                   |
+| `menu`        | `''`          | `COMMAND MENU` 文案；为空时不显示                      |
+| `mode`        | `auto`        | `auto`、`light` 或 `dark`                              |
+| `bgColor`     | `#F5F5F7`     | 页面底色（深色默认 `#0E0E10`）                         |
+| `panelBorder` | `transparent` | 面板边框颜色                                           |
+| `accent`      | `#007AFF`     | 强调色、分类竖条与指令前缀符号高亮色（深色 `#0A84FF`） |
+| `muted`       | `#86868B`     | 辅助文字颜色                                           |
+| `color`       | `#1D1D1F`     | 主文字颜色（深色默认 `#F5F5F7`）                       |
+| `size`        | `16px`        | 基础字号，也支持数字，如 `18`                          |
+| `footer`      | `''`          | 页脚文字；为空时不显示                                 |
+| `shadow`      | `none`        | 主文字阴影                                             |
+| `desc`        | `#86868B`     | 描述文字颜色（深色默认 `#A1A1A6`）                     |
+| `panel`       | `transparent` | 面板底色（传入非透明色或背景图时启用玻璃面板）         |
+| `blur`        | `16`          | 面板毛玻璃模糊值，最终按 px 处理                       |
+| `panelShadow` | `none`        | 面板阴影                                               |
 
 ### `theme` 布局与颜色
 
-| 参数           | 默认值                     | 说明                         |
-| -------------- | -------------------------- | ---------------------------- |
-| `headBg`       | `#292d35` | 页面标题区底色               |
-| `groupLine`    | `rgba(185, 88, 44, 0.22)`  | 小标题横杠颜色               |
-| `row1`         | `#ffffff`  | 奇数帮助行底色               |
-| `row2`         | `#ffffff`  | 偶数帮助行底色               |
-| `itemBorder`   | `rgba(69, 55, 44, 0.1)`   | 帮助行边框颜色               |
-| `pagePad`      | `32px`                | 页面内边距                   |
-| `panelPad`     | `28px`                     | 面板内边距                   |
-| `panelRad`     | `24px`                     | 面板圆角                     |
-| `groupGap`     | `28px`                     | 分组之间的间距               |
-| `itemGap`      | `12px`                     | 帮助行之间的间距             |
-| `itemRad`      | `14px`                     | 帮助行圆角                   |
-| `itemPad`      | `18px 20px`                | 帮助行内边距                 |
-| `headGap`      | `28px`                     | 页面标题下方间距             |
-| `headPad`      | `0px`                     | 标题左侧内边距               |
-| `headBorder`   | `0px`                      | 标题左侧强调线宽度           |
-| `groupPad`     | `0px`                | 分组标题栏内边距             |
-| `groupRad`     | `0px`                     | 分组标题栏圆角               |
-| `groupHeadGap` | `14px`                     | 分组标题与帮助行间距         |
-| `nameGap`      | `12px`                     | 小标题、横杠和说明之间的间距 |
-| `contentGap`   | `0px`                     | 帮助行标记点与文字之间的间距 |
-| `lineWidth`    | `0px`                     | 小标题后的横杠宽度           |
-| `markColor`    | `#edaa7d`                  | 帮助行标记点颜色             |
-| `markSize`     | `0px`                      | 帮助行标记点大小             |
-| `ringColor`    | `rgba(185, 88, 44, 0.22)`  | 标记点外环颜色               |
-| `ringSize`     | `0px`                      | 标记点外环大小               |
-| `footGap`      | `32px`                     | 页脚上方间距                 |
-| `footPad`      | `20px`                     | 页脚上方内边距               |
-| `footBorder`   | `rgba(69, 55, 44, 0.1)`   | 页脚分隔线颜色               |
-| `bgSize`       | `cover`                    | 背景图尺寸，如 `contain`     |
-| `bgPos`        | `center`                   | 背景图位置，如 `top left`    |
+| 参数           | 默认值                | 说明                                              |
+| -------------- | --------------------- | ------------------------------------------------- |
+| `headBg`       | `transparent`         | 页面标题区底色                                    |
+| `groupLine`    | `transparent`         | 分组辅助线颜色                                    |
+| `row1`         | `#FFFFFF`             | 奇数卡片底色（深色默认 `#1C1C1F`）                |
+| `row2`         | `#FFFFFF`             | 偶数卡片底色（深色默认 `#1C1C1F`）                |
+| `itemBorder`   | `transparent`         | 卡片边框颜色（深色默认 `rgba(255,255,255,0.08)`） |
+| `pagePad`      | `48px 32px`           | 页面内边距                                        |
+| `panelPad`     | `36px`                | 面板内边距                                        |
+| `panelRad`     | `24px`                | 面板圆角                                          |
+| `groupGap`     | `36px`                | 分组之间的间距                                    |
+| `itemGap`      | `16px`                | 卡片之间的间距                                    |
+| `itemRad`      | `16px`                | 卡片圆角                                          |
+| `itemPad`      | `24px`                | 卡片内边距                                        |
+| `headGap`      | `36px`                | 页面标题下方间距                                  |
+| `headPad`      | `0px`                 | 标题左侧内边距                                    |
+| `headBorder`   | `0px`                 | 标题左侧强调线宽度                                |
+| `groupPad`     | `0px`                 | 分组标题栏内边距                                  |
+| `groupRad`     | `0px`                 | 分组标题栏圆角                                    |
+| `groupHeadGap` | `16px`                | 分组标题与卡片网格间距                            |
+| `nameGap`      | `10px`                | 分组标题与说明之间的间距                          |
+| `contentGap`   | `16px`                | 图标与指令文字之间的间距                          |
+| `lineWidth`    | `0px`                 | 分组辅助线宽度                                    |
+| `markColor`    | `#007AFF`             | 强调标记颜色                                      |
+| `markSize`     | `0px`                 | 标记点大小                                        |
+| `ringColor`    | `transparent`         | 标记点外环颜色                                    |
+| `ringSize`     | `0px`                 | 标记点外环大小                                    |
+| `footGap`      | `44px`                | 页脚上方间距                                      |
+| `footPad`      | `20px`                | 页脚上方内边距                                    |
+| `footBorder`   | `rgba(0, 0, 0, 0.06)` | 页脚分隔线颜色                                    |
+| `bgSize`       | `cover`               | 背景图尺寸，如 `contain`                          |
+| `bgPos`        | `center`              | 背景图位置，如 `top left`                         |
 
 颜色支持十六进制、`rgb()`、`rgba()`、`hsl()`、`hsla()` 和 CSS 颜色名。尺寸支持 `px`、`rem`、`em`、`%`、`vh`、`vw` 等 CSS 单位。
 
@@ -224,22 +225,22 @@ type HelpItem = {
 | `opacity`       | `1`              | 透明度，范围 `0-1`                                |
 | `transform`     | `none`           | `uppercase`、`lowercase` 或 `capitalize`          |
 
-大标题默认使用暖白色，自定义 `theme.color` 或 `theme.styles.title.color` 可以覆盖。
+大标题默认跟随主文字颜色，自定义 `theme.color` 或 `theme.styles.title.color` 可以覆盖。
 
 各区域默认值：
 
-| 区域     | `size`    | `align`   | `weight` | `transform` |
-| -------- | --------- | --------- | -------- | ----------- |
-| `menu`   | `0.82em`  | `inherit` | `700`    | `uppercase` |
-| `title`  | `3em`     | `left`    | `800`    | `none`      |
-| `group`  | `1.15em`  | `left`    | `800`    | `none`      |
-| `item`   | `1em`     | `left`    | `700`    | `none`      |
-| `desc`   | `0.875em` | `left`    | `400`    | `none`      |
-| `footer` | `0.82em`  | `center`  | `400`    | `none`      |
+| 区域     | `size`      | `align`   | `weight` | `transform` |
+| -------- | ----------- | --------- | -------- | ----------- |
+| `menu`   | `0.75em`    | `inherit` | `600`    | `uppercase` |
+| `title`  | `2.25em`    | `left`    | `700`    | `none`      |
+| `group`  | `1.0625em`  | `left`    | `700`    | `none`      |
+| `item`   | `0.96875em` | `left`    | `700`    | `none`      |
+| `desc`   | `0.84375em` | `left`    | `400`    | `none`      |
+| `footer` | `0.8125em`  | `center`  | `400`    | `none`      |
 
 ## 资源路径
 
-`bgImage` 和 `font` 支持本地路径、URL、`file://` 地址和 Data URL。相对路径默认相对于当前工作目录；指定 `baseDir` 后，会相对于该目录解析：
+`bgImage`、`font` 和条目 `icon` 支持本地路径、URL、`file://` 地址和 Data URL。相对路径默认相对于当前工作目录；指定 `baseDir` 后，会相对于该目录解析：
 
 ```js
 const html = help({
