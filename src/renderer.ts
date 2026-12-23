@@ -44,9 +44,15 @@ function renderIcon(item: HelpItem): string {
 	return `<img class="item-icon-img" src="${escHtml(item.icon)}" alt="" />`
 }
 
+function fontFace(family: string, source: string, format: string): string {
+	return `@font-face {
+    font-family: "${family}";
+    src: url("${escUrl(source)}") format("${format}");
+    font-display: swap;
+}`
+}
+
 function addStyle(values: TemplateValues, key: string, style: NormalizedTextStyle): void {
-	values[`${key}-font-source`] = style.fontSource ? escUrl(style.fontSource) : 'data:font/ttf;base64,'
-	values[`${key}-font-format`] = style.fontFormat
 	values[`${key}-font-family`] =
 		key === 'item' && style.fontFamily === 'HelpCustomFont'
 			? 'var(--mono-font-family), HelpCustomFont'
@@ -146,10 +152,15 @@ function css(resources: ReturnType<typeof load>, options: NormalizedHelpOptions)
 		columns: String(options.columns)
 	}
 
-	values['global-font-source'] = theme.font ? escUrl(theme.font) : 'data:font/ttf;base64,'
-	values['global-font-format'] = theme.fontFormat
-
-	for (const key of STYLE_KEYS) addStyle(values, key, theme.styles[key])
+	const faces = theme.font ? [fontFace('HelpCustomFont', theme.font, theme.fontFormat)] : []
+	for (const key of STYLE_KEYS) {
+		const style = theme.styles[key]
+		addStyle(values, key, style)
+		if (style.fontSource && style.fontFamily !== 'HelpCustomFont') {
+			faces.push(fontFace(style.fontFamily, style.fontSource, style.fontFormat))
+		}
+	}
+	values['font-faces'] = faces.join('\n\n')
 	return fill(resources.style, values)
 }
 
