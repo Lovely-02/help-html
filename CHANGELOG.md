@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.7](https://github.com/Lovely-02/help-html/compare/help-html-v0.0.6...help-html-v0.0.7) (2026-12-23)
+
+
+### 🐛 Bug 修复
+
+* 修复字体问题 ([5f2623f](https://github.com/Lovely-02/help-html/commit/5f2623f8b6ba6df914499b06f5a6f1e13114a4cb))
+
 ## [0.0.6](https://github.com/Lovely-02/help-html/compare/help-html-v0.0.5...help-html-v0.0.6) (2026-12-10)
 
 
